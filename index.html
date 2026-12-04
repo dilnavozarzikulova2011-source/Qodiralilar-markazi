@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dasturlash Tillari — To'liq Ma'lumotnoma</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+:root{
+  --bg:#0a0c10;
+  --bg2:#0f1219;
+  --surface:#141820;
+  --surface2:#1a1f2b;
+  --border:#222838;
+  --border2:#2d3548;
+  --text:#e8ecf4;
+  --text2:#8892a8;
+  --text3:#5a6478;
+  --accent:#4a8eff;
+  --accent2:#7c5cfc;
+  --accent-soft:rgba(74,142,255,.1);
+  --success:#2dd4a7;
+  --warn:#f5b544;
+  --danger:#ef5b6b;
+  --mono:'JetBrains Mono','Fira Code','SF Mono',Consolas,monospace;
+  --sans:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+  --r:10px;
+  --shadow:0 8px 32px rgba(0,0,0,.4);
+  --max:1240px;
+  --nav:64px;
+}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.65;font-size:14.5px;overflow-x:hidden}
+::-webkit-scrollbar{width:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:6px;border:2px solid var(--bg)}
+a{text-decoration:none;color:inherit}
+.container{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav);background:rgba(10,12,16,.82);backdrop-filter:blur(18px) saturate(150%);border-bottom:1px solid var(--border)}
+.nav-in{max-width:var(--max);margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:-.01em}
+.logo-mark{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:800;color:#fff;flex-shrink:0}
+.logo em{font-style:normal;color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-links a{color:var(--text2);font-size:13px;font-weight:500;padding:7px 12px;border-radius:6px;transition:all .2s}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.nav-links a.on{color:var(--accent);background:var(--accent-soft)}
+.nav-cta{padding:8px 16px;border-radius:6px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:13px;font-weight:600;transition:all .2s}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(74,142,255,.3)}
+
+/* HERO */
+.hero{padding:calc(var(--nav) + 64px) 0 56px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;right:-150px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(74,142,255,.1) 0%,transparent 65%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1fr 320px;gap:48px;align-items:start;position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:100px;background:var(--accent-soft);border:1px solid rgba(74,142,255,.22);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+.eyebrow i{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font-size:clamp(1.9rem,3.8vw,2.7rem);font-weight:800;line-height:1.12;letter-spacing:-.03em;margin-bottom:18px}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:15px;color:var(--text2);line-height:1.75;max-width:600px;margin-bottom:28px}
+.hero-stats{display:flex;gap:28px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--border)}
+.hstat strong{display:block;font-family:var(--mono);font-size:22px;font-weight:700;letter-spacing:-.02em}
+.hstat strong i{font-style:normal;color:var(--accent)}
+.hstat span{font-size:11.5px;color:var(--text3);font-weight:500;letter-spacing:.03em}
+.hero-side{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px;position:relative;z-index:1}
+.hero-side h4{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.hero-side ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.hero-side li{display:flex;justify-content:space-between;font-size:13px}
+.hero-side li span:first-child{color:var(--text2)}
+.hero-side li span:last-child{font-family:var(--mono);font-weight:600;font-size:12.5px;color:var(--text)}
+.hero-side li .hl{color:var(--accent)}
+
+/* SECTION */
+.section{padding:76px 0}
+.section-alt{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.sec-head{max-width:700px;margin-bottom:40px}
+.sec-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.sec-head h2{font-size:clamp(1.5rem,2.8vw,1.95rem);font-weight:800;letter-spacing:-.025em;line-height:1.2;margin-bottom:12px}
+.sec-head p{color:var(--text2);font-size:14.5px;line-height:1.72}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r);background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:12.8px;min-width:1000px}
+thead{background:var(--surface2)}
+th{text-align:left;padding:13px 14px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text2);line-height:1.55}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(74,142,255,.03)}
+td strong{color:var(--text);font-weight:600}
+td .lang{color:var(--text);font-weight:600;font-family:var(--mono);font-size:12.3px}
+td .yr{font-family:var(--mono);font-weight:600;font-size:11.8px;color:var(--accent)}
+td .who{font-size:12.2px}
+td .name-origin{font-size:11.8px;color:var(--text3);font-style:italic}
+td .use{font-size:11.8px}
+.badge{display:inline-block;padding:2px 8px;border-radius:100px;font-size:9.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.b-active{background:rgba(45,212,167,.1);color:var(--success);border:1px solid rgba(45,212,167,.2)}
+.b-legacy{background:rgba(245,181,68,.1);color:var(--warn);border:1px solid rgba(245,181,68,.2)}
+.b-niche{background:rgba(124,92,252,.1);color:var(--accent2);border:1px solid rgba(124,92,252,.2)}
+
+/* COUNT INFO */
+.count-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:36px}
+.count-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px}
+.count-card .cc-val{font-family:var(--mono);font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--text);line-height:1.2}
+.count-card .cc-val i{font-style:normal;color:var(--accent)}
+.count-card .cc-label{font-size:12px;color:var(--text3);margin-top:4px;font-weight:500}
+.count-card .cc-note{font-size:11.3px;color:var(--text3);margin-top:10px;padding-top:10px;border-top:1px solid var(--border);line-height:1.5}
+
+/* TIMELINE */
+.tl{position:relative;padding-left:32px;max-width:900px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--accent),var(--accent2),transparent);border-radius:2px}
+.tl-item{position:relative;padding-bottom:30px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:'';position:absolute;left:-30px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);transition:all .25s}
+.tl-item:hover::before{background:var(--accent);box-shadow:0 0 0 4px rgba(74,142,255,.15)}
+.tl-yr{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--accent);letter-spacing:.05em;margin-bottom:4px}
+.tl-item h4{font-size:14.3px;font-weight:700;margin-bottom:4px;letter-spacing:-.01em}
+.tl-item p{font-size:13px;color:var(--text2);line-height:1.65;max-width:640px}
+
+/* FOOTER */
+.footer{border-top:1px solid var(--border);background:var(--bg2);padding:52px 0 24px}
+.f-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.f-brand p{color:var(--text2);font-size:13px;line-height:1.7;margin-top:14px;max-width:280px}
+.footer h5{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text);margin-bottom:16px}
+.footer ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer ul a{color:var(--text2);font-size:13px;transition:color .2s}
+.footer ul a:hover{color:var(--accent)}
+.f-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.f-bottom p{font-size:12px;color:var(--text3)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-side{max-width:400px}
+  .f-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  :root{--nav:58px}
+  .hero{padding:calc(var(--nav) + 44px) 0 44px}
+  .section{padding:52px 0}
+  .count-grid{grid-template-columns:1fr 1fr}
+  .f-grid{grid-template-columns:1fr}
+  .hero-stats{gap:20px}
+}
+@media(max-width:520px){
+  .container{padding:0 16px}
+  .count-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-in">
+    <a href="#" class="logo">
+      <div class="logo-mark">&lt;/&gt;</div>
+      <div>Dasturlash<em>Tillari</em></div>
+    </a>
+    <nav class="nav-links">
+      <a href="#soni" class="on">Statistika</a>
+      <a href="#royxat">To'liq ro'yxat</a>
+      <a href="#nomlar">Nomlar tarixi</a>
+      <a href="#tarix">Xronologiya</a>
+    </nav>
+    <a href="#royxat" class="nav-cta">Ma'lumotlarga o'tish</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><i></i>Keng qamrovli ma'lumotnoma</div>
+        <h1>Dunyoda nechta <em>dasturlash tili</em> mavjud?</h1>
+        <p>
+          Bu savolga yagona javob yo'q — chunki hisoblash mezoni va manbalar turlicha.
+          HOPL tarixiy katalogi 8 945 ta tilni qayd etadi [citation:9], TIOBE esa faqat
+          ommabop ~250 tasini kuzatadi [citation:1]. Quyida eng ishonchli manbalar
+          asosida to'liq ma'lumot, har bir tilning yaratilgan yili, joyi, asoschisi,
+          nomining kelib chiqishi va qo'llanilish sohasi keltirilgan.
+        </p>
+        <div class="hero-stats">
+          <div class="hstat"><strong>8 945</strong><span>HOPL tarixiy katalog</span></div>
+          <div class="hstat"><strong>~250</strong><span>TIOBE kuzatuvida</span></div>
+          <div class="hstat"><strong>~50</strong><span>Faol ommabop</span></div>
+          <div class="hstat"><strong>1957</strong><span>Birinchi yuqori darajali til</span></div>
+        </div>
+      </div>
+      <div class="hero-side">
+        <h4>Asosiy ko'rsatkichlar</h4>
+        <ul>
+          <li><span>HOPL katalogi</span><span class="hl">8 945</span></li>
+          <li><span>TIOBE kuzatuvi</span><span>~250</span></li>
+          <li><span>Wikipedia ro'yxati</span><span>700+</span></li>
+          <li><span>Faol umumiy maqsadli</span><span>500–2 000</span></li>
+          <li><span>Ommabop (IAP)</span><span>~50</span></li>
+          <li><span>Birinchi til (Fortran)</span><span>1957</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SONI -->
+<section class="section" id="soni">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-tag">Statistika</span>
+      <h2>Nechta dasturlash tili bor?</h2>
+      <p>
+        Raqamlar manbaga qarab farq qiladi, chunki "til" tushunchasiga ta'rif
+        ham turlicha: ba'zilar faqat Turing-to'liq tillarni sanaydi, boshqalar
+        tarixiy va eksperimental tillarni ham qo'shadi [citation:1].
+      </p>
+    </div>
+    <div class="count-grid">
+      <div class="count-card">
+        <div class="cc-val">8 945</div>
+        <div class="cc-label">HOPL tarixiy katalogi</div>
+        <div class="cc-note">Barcha davrlarda yaratilgan tillar, jumladan eksperimental va yo'qolganlar [citation:9]</div>
+      </div>
+      <div class="count-card">
+        <div class="cc-val">~250</div>
+        <div class="cc-label">TIOBE kuzatuvi</div>
+        <div class="cc-note">Ommaboplik indeksida muntazam kuzatiladigan tillar [citation:1]</div>
+      </div>
+      <div class="count-card">
+        <div class="cc-val">700+</div>
+        <div class="cc-label">Wikipedia ro'yxati</div>
+        <div class="cc-note">"Muhim" deb tan olingan tillar, markup tillari kirmaydi [citation:3]</div>
+      </div>
+      <div class="count-card">
+        <div class="cc-val">~50</div>
+        <div class="cc-label">Faol ommabop (IAP)</div>
+        <div class="cc-note">Tijoriy loyihalarda keng qo'llaniladigan asosiy tillar [citation:1]</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RO'YXAT -->
+<section class="section section-alt" id="royxat">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-tag">To'liq ma'lumot</span>
+      <h2>Asosiy dasturlash tillari ro'yxati</h2>
+      <p>
+        Quyidagi jadvalda eng muhim va keng tarqalgan dasturlash tillari
+        keltirilgan. Har biri uchun yaratilgan yili, joyi, asoschisi,
+        nomining kelib chiqishi va asosiy qo'llanilish sohasi ko'rsatilgan.
+      </p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Til</th>
+            <th>Yil</th>
+            <th>Joy</th>
+            <th>Asoschi(lar)</th>
+            <th>Nomining kelib chiqishi</th>
+            <th>Nima uchun ishlatiladi</th>
+            <th>Holat</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="lang">Fortran</span></td>
+            <td><span class="yr">1957</span></td>
+            <td>IBM, AQSh</td>
+            <td class="who">John Backus</td>
+            <td class="name-origin">"Formula Translation" qisqartmasi</td>
+            <td class="use">Ilmiy hisob-kitoblar, raqamli tahlil</td>
+            <td><span class="badge b-legacy">Legacy</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang">Lisp</span></td>
+            <td><span class="yr">1958</span></td>
+            <td>MIT, AQSh</td>
+            <td class="who">John McCarthy</td>
+            <td class="name-origin">"LISt Processing" dan</td>
+            <td class="use">Sun'iy intellekt, simvolik hisoblash</td>
+            <td><span class="badge b-active">Faol</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang">COBOL</span></td>
+            <td><span class="yr">1959</span></td>
+            <td>AQSh Mudofaa vazirligi</td>
+            <td class="who">Grace Hopper va boshq.</td>
+            <td class="name-origin">"COmmon Business-Oriented Language"</td>
+            <td class="use">Bank tizimlari, biznes ilovalar</td>
+            <td><span class="badge b-legacy">Legacy</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang">BASIC</span></td>
+            <td><span class="yr">1964</span></td>
+            <td>Dartmouth College, AQSh</td>
+            <td class="who">Kemeny & Kurtz</td>
+            <td class="name-origin">"Beginner's All-purpose Symbolic Instruction Code"</td>
+            <td class="use">Ta'lim, boshlang'ich dasturlash</td>
+            <td><span class="badge b-legacy">Legacy</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang">Pascal</span></td>
+            <td><span class="yr">1970</span></td>
+            <td>Shveytsariya</td>
+            <td class="who">Niklaus Wirth</td>
+            <td class="name-origin">Fransuz matematigi Blez Paskal sharafiga</td>
+            <td class="use">Ta'lim, tizim dasturlash</td>
+            <td><span class="badge b-legacy">Legacy</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang">C</span></td>
+            <td><span class="yr">1972</span></td>
+            <td>Bell Labs, AQSh</td>
+            <td class="who">Dennis Ritchie</td>
+            <td class="name-origin">Oldingi "B" tilidan keyingi harf</td>
+            <td class="use">Operatsion tizimlar, mikrokontrollerlar</td>
+            <td><span class="badge b-active">Faol</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang">SQL</span></td>
+            <td><span class="yr">1978</span></td>
+            <td>IBM, AQSh</td>
+            <td class="who">Chamberlin & Boyce</td>
+            <td class="name-origin">"Structured Query Language"</td>
+            <td class="use">Ma'lumotlar bazasi bilan ishlash</td>
+            <td><span class="badge b-active">Faol</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang">C++</span></td>
+            <td><span class="yr">1980</span></td>
+            <td>Bell Labs, AQSh</td>
+            <td class="who">Bjarne Stroustrup</td>
+            <td class="name-origin">C tilining "inkrement" operatori (++)</td>
+            <td class="use">O'yin dvigatellari, yuqori unumdorlikdagi tizimlar</td>
+            <td><span class="badge b-active">Faol</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang">Objective-C</span></td>
+            <td><span class="yr">1986</span></td>
+            <td>Stepstone, AQSh</td>
+            <td class="who">Brad Cox, Tom Love</td>
+            <td class="name-origin">C + Smalltalk uslubidagi ob'ektlar</td>
+            <td class="use">Apple ekotizimi (tarixiy)</td>
+            <td><span class="badge b-legacy">Legacy</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang">Erlang</span></td>
+            <td><span class="yr">1986</span></td>
+            <td>Ericsson, Shvetsiya</td>
+            <td class="who">Joe Armstrong va boshq.</td>
+            <td class="name-origin">Matematik Agner Erlang sharafiga</td>
+            <td class="use">Telekommunikatsiya, taqsimlangan tizimlar</td>
+            <td><span class="badge b-niche">Nisha</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang">Perl</span></td>
+            <td><span class="yr">1987</span></td>
+            <td>AQSh</td>
+            <td class="who">Larry Wall</td>
+            <td class="name-origin">"Pearl" (marvarid) so'zidan o'zgartirilgan</td>
+            <td class="use">Matn qayta ishlash, tizim administratsiyasi</td>
+            <td><span class="badge b-legacy">Legacy</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang">Haskell</span></td>
+            <td><span class="yr">1990</span></td>
+            <td>Buyuk Britaniya</td>
+            <td class="who">Komitet</td>
+            <td class="name-origin">Matematik Haskell Curry sharafiga</td>
+            <td class="use">Funksional dasturlash, akademik tadqiqot</td>
+            <td><span class="badge b-niche">Nisha</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang">Python</span></td>
+            <td><span class="yr">1991</span></td>
+            <td>Niderlandiya (CWI)</td>
+            <td class="who">Guido van Rossum</td>
+            <td class="name-origin">"Monty Python" komediya guruhidan</td>
+            <td class="use">Sun'iy intellekt, ma'lumotlar tahlili, veb</td>
+            <td><span class="badge b-active">Faol</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang">Visual Basic</span></td>
+            <td><span class="yr">1991</span></td>
+            <td>Microsoft, AQSh</td>
+            <td class="who">Microsoft</td>
+            <td class="name-origin">BASIC tilining vizual versiyasi</td>
+            <td class="use">Windows ilovalar (tarixiy)</td>
+            <td><span class="badge b-legacy">Legacy</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang">Lua</span></td>
+            <td><span class="yr">1993</span></td>
+            <td>Braziliya</td>
+            <td class="who">Ierusalimschy va boshq.</td>
+            <td class="name-origin">Portugalcha "oy" ma'nosini bildiradi</td>
+            <td class="use">O'yin skriptlari, embedded tizimlar</td>
+            <td><span class="badge b-active">Faol</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang">Ruby</span></td>
+            <td><span class="yr">1995</span></td>
+            <td>Yaponiya</td>
+            <td class="who">Yukihiro Matsumoto</td>
+            <td class="name-origin">Qimmatbaho tosh nomi (Perl'dan ilhom)</td>
+            <td class="use">Veb ilovalar (Ruby on Rails)</td>
+            <td><span class="badge b-active">Faol</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang">Java</span></td>
+            <td><span class="yr">1995</span></td>
+            <td>Sun Microsystems, AQSh</td>
+            <td class="who">James Gosling</td>
+            <td class="name-origin">Java qahvasi nomidan (dastlab "Oak")</td>
+            <td class="use">Korporativ tizimlar, Android ilovalar</td>
+            <td><span class="badge b-active">Faol</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang">JavaScript</span></td>
+            <td><span class="yr">1995</span></td>
+            <td>Netscape, AQSh</td>
+            <td class="who">Brendan Eich</td>
+            <td class="name-origin">Java ommabopligidan foydalanish uchun (dastlab "Mocha")</td>
+            <td class="use">Veb frontend, Node.js backend</td>
+            <td><span class="badge b-active">Faol</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang">PHP</span></td>
+            <td><span class="yr">1995</span></td>
+            <td>Kanada</td>
+            <td class="who">Rasmus Lerdorf</td>
+            <td class="name-origin">"Personal Home Page" qisqartmasi</td>
+            <td class="use">Veb backend, CMS tizimlar</td>
+            <td><span class="badge b-active">Faol</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang">C#</span></td>
+            <td><span class="yr">2000</span></td>
+            <td>Microsoft, AQSh</td>
+            <td class="who">Anders Hejlsberg</td>
+            <td class="name-origin">C++ dan keyingi "musiqa nota belgisi"</td>
+            <td class="use">.NET ekotizimi, o'yinlar (Unity)</td>
+            <td><span class="badge b-active">Faol</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang">Scala</span></td>
+            <td><span class="yr">2003</span></td>
+            <td>Shveytsariya</td>
+            <td class="who">Martin Odersky</td>
+            <td class="name-origin">"Scalable Language" qisqartmasi</td>
+            <td class="use">Katta ma'lumotlar, taqsimlangan tizimlar</td>
+            <td><span class="badge b-niche">Nisha</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang">Go</span></td>
+            <td><span class="yr">2009</span></td>
+            <td>Google, AQSh</td>
+            <td class="who">Pike, Thompson, Griesemer</td>
+            <td class="name-origin">Oddiy qisqa nom, "Golang" deb ham ataladi</td>
+            <td class="use">Bulut infratuzilmasi, mikroservislar</td>
+            <td><span class="badge b-active">Faol</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang">Rust</span></td>
+            <td><span class="yr">2010</span></td>
+            <td>Mozilla, AQSh</td>
+            <td class="who">Graydon Hoare</td>
+            <td class="name-origin">"Zang" — xavfsizlikka urg'u ramzi</td>
+            <td class="use">Tizim dasturlash, xavfsiz va tezkor kod</td>
+            <td><span class="badge b-active">Faol</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang">TypeScript</span></td>
+            <td><span class="yr">2012</span></td>
+            <td>Microsoft, AQSh</td>
+            <td class="who">Anders Hejlsberg
+                
